@@ -159,6 +159,31 @@ def hitung_tekan(D, L0_cm, daftar_dL, daftar_P):
     return {"A0": A0, "L0": L0, "eps": eps_list, "A": A_list,
             "sigma": sigma_list, "qu": qu, "cu": cu,
             "idx_maks": idx_maks, "jenis": konsistensi(qu)}
+
+
+# ======================================================================
+# KESIMPULAN HASIL AKHIR
+# ======================================================================
+def keterangan_geser(c, phi):
+    """Kalimat kesimpulan uji geser langsung."""
+    return [
+        "Dari grafik hubungan antara tegangan normal (σ) dan tegangan "
+        f"geser (τ) didapatkan persamaan garis keruntuhan τ = {fmt(c)} + "
+        f"σ tan {fmt(phi)}°. Diperoleh nilai kohesi (c) sebesar "
+        f"{fmt(c)} kN/m² dan sudut geser dalam (φ) sebesar {fmt(phi)}°."
+    ]
+
+
+def keterangan_tekan(qu, cu, jenis):
+    """Kalimat kesimpulan uji tekan bebas."""
+    return [
+        "Berdasarkan hasil perhitungan, didapatkan kuat tekan bebas (qu) "
+        f"sebesar {fmt(qu)} kN/m² dan kohesi tak terdrainase (cu) sebesar "
+        f"{fmt(cu)} kN/m². Berdasarkan Tabel 2.1, tanah termasuk dalam "
+        f"konsistensi {jenis.lower()}."
+    ]
+
+
 # ======================================================================
 # TAB PANDUAN
 # ======================================================================
@@ -307,6 +332,11 @@ def tab_geser():
         st.warning("Nilai φ berada di luar kisaran yang lazim (0° sampai "
                    "sekitar 50°). Periksa kembali data yang dimasukkan.")
 
+    # kesimpulan
+    st.subheader("Kesimpulan")
+    for paragraf in keterangan_geser(h["c"], h["phi"]):
+        st.write(paragraf)
+
     # tabel perhitungan
     st.write("Tabel perhitungan regresi")
     baris = [{"No": str(i + 1),
@@ -438,6 +468,11 @@ def tab_tekan():
                    "puncak kurva mungkin belum tercapai. Bila ada "
                    "pembacaan lanjutan, tambahkan agar qu tidak "
                    "terlalu kecil.")
+
+    # kesimpulan
+    st.subheader("Kesimpulan")
+    for paragraf in keterangan_tekan(h["qu"], h["cu"], h["jenis"]):
+        st.write(paragraf)
 
     # tabel perhitungan
     st.write("Tabel perhitungan")
